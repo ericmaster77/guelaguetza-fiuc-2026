@@ -1,0 +1,318 @@
+/* ===== Guelaguetza Deck — base styles ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* paleta — festiva, inspirada en logo FIUC + huipiles */
+  --bg: #1a0d1f;        /* morado-tinto profundo */
+  --bg-2: #2a1530;      /* variante */
+  --ink: #fff7ea;       /* crema texto */
+  --ink-soft: #f0e1c9;
+  --ink-mute: rgba(255, 247, 234, 0.62);
+
+  --magenta: #E91E63;
+  --rosa: #ff4d8d;
+  --cian: #00BCD4;
+  --turquesa: #1ad6c0;
+  --naranja: #FF8A00;
+  --amarillo: #FFC400;
+  --verde: #8BC34A;
+  --morado: #9C27B0;
+  --rojo: #d62828;
+
+  --type-display: 132px;
+  --type-title: 84px;
+  --type-subtitle: 52px;
+  --type-body: 32px;
+  --type-small: 26px;
+  --type-eyebrow: 24px;
+
+  --pad-x: 110px;
+  --pad-y: 100px;
+  --gap-title: 48px;
+  --gap-item: 26px;
+
+  --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== density variants (tweakable) ===== */
+.density-cozy {
+  --type-display: 144px;
+  --type-title: 96px;
+  --type-subtitle: 60px;
+  --type-body: 36px;
+  --type-small: 28px;
+}
+.density-tight {
+  --type-display: 116px;
+  --type-title: 72px;
+  --type-subtitle: 44px;
+  --type-body: 28px;
+  --type-small: 24px;
+}
+
+/* ===== palette variants ===== */
+.palette-noche {
+  --bg: #1a0d1f;
+  --bg-2: #2a1530;
+  --ink: #fff7ea;
+  --ink-soft: #f0e1c9;
+  --ink-mute: rgba(255, 247, 234, 0.62);
+}
+.palette-tierra {
+  --bg: #f5ecdc;
+  --bg-2: #e8d8b8;
+  --ink: #2a1810;
+  --ink-soft: #4a2818;
+  --ink-mute: rgba(42, 24, 16, 0.62);
+  --magenta: #C2185B;
+  --cian: #00838F;
+  --naranja: #E65100;
+  --amarillo: #F9A825;
+  --verde: #558B2F;
+  --morado: #6A1B9A;
+}
+.palette-fiesta {
+  --bg: #2c0a1c;
+  --bg-2: #4a0e2a;
+  --ink: #fff7ea;
+  --ink-soft: #ffd9c9;
+  --ink-mute: rgba(255, 247, 234, 0.62);
+  --magenta: #FF2E7E;
+  --cian: #2DEAD8;
+  --naranja: #FF6B1A;
+  --amarillo: #FFD400;
+  --verde: #B5E853;
+}
+
+/* ===== deck-stage container ===== */
+deck-stage {
+  background: #000;
+}
+
+/* ===== slide base ===== */
+deck-stage > section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.4;
+  overflow: hidden;
+  position: relative;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+/* ===== reusable layouts ===== */
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-y) var(--pad-x);
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--type-eyebrow);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: var(--magenta);
+}
+
+.eyebrow-cian { color: var(--cian); }
+.eyebrow-amarillo { color: var(--amarillo); }
+.eyebrow-naranja { color: var(--naranja); }
+.eyebrow-verde { color: var(--verde); }
+
+.title-xl {
+  font-family: var(--font-display);
+  font-size: var(--type-title);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.title-display {
+  font-family: var(--font-display);
+  font-size: var(--type-display);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-size: var(--type-subtitle);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--ink-soft);
+}
+
+.body {
+  font-size: var(--type-body);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 1400px;
+}
+
+.small {
+  font-size: var(--type-small);
+  color: var(--ink-mute);
+}
+
+/* full-bleed image */
+.bleed {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.bleed-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(0,0,0,0.55) 0%,
+    rgba(0,0,0,0.15) 35%,
+    rgba(0,0,0,0.15) 60%,
+    rgba(0,0,0,0.85) 100%);
+  pointer-events: none;
+}
+
+.bleed-overlay-bottom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(0,0,0,0) 40%,
+    rgba(0,0,0,0.85) 100%);
+  pointer-events: none;
+}
+
+.bleed-overlay-soft::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(0,0,0,0.30) 0%,
+    rgba(0,0,0,0) 50%,
+    rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* split layouts */
+.split-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  position: absolute;
+  inset: 0;
+}
+.split-left, .split-right {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-y) calc(var(--pad-x) * 0.7);
+  box-sizing: border-box;
+}
+
+/* image card */
+.img-card {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+/* numbers */
+.numeric {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 360px;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+/* dots / accents */
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* underline accent — difuminado para no tapar el texto */
+.u-accent {
+  background-image: linear-gradient(180deg,
+    transparent 58%,
+    rgba(255, 196, 0, 0.38) 63%,
+    rgba(255, 196, 0, 0.38) 88%,
+    transparent 94%);
+  background-repeat: no-repeat;
+  padding: 0 0.12em;
+}
+
+/* footer */
+.foot {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+
+/* decorative geometric pattern strip (huipil-inspired) */
+.huipil-strip {
+  height: 18px;
+  background-image: 
+    repeating-linear-gradient(90deg,
+      var(--magenta) 0 28px,
+      var(--cian) 28px 56px,
+      var(--amarillo) 56px 84px,
+      var(--naranja) 84px 112px,
+      var(--verde) 112px 140px,
+      var(--morado) 140px 168px);
+  position: relative;
+}
+
+.huipil-zig {
+  height: 22px;
+  background:
+    linear-gradient(135deg, var(--magenta) 25%, transparent 25%) 0 0/24px 22px,
+    linear-gradient(225deg, var(--magenta) 25%, transparent 25%) 0 0/24px 22px,
+    linear-gradient(315deg, var(--cian) 25%, transparent 25%) 0 0/24px 22px,
+    linear-gradient(45deg, var(--cian) 25%, transparent 25%) 0 0/24px 22px;
+}
+
+/* tehuana hero number */
+.region-number {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 200px;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
